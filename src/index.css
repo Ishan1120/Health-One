@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ Custom CSS Variables ============ */
+:root {
+  --color-primary: #1E88E5;
+  --color-primary-light: #E3F2FD;
+  --color-accent: #00BCD4;
+  --color-success: #4CAF50;
+  --color-warning: #FF9800;
+  --color-danger: #F44336;
+  --color-dark: #0D1B2A;
+  --color-bg: #F0F4F8;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.08);
+}
+
+/* ============ Base Styles ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #F0F4F8 0%, #E3F2FD 50%, #EDE7F6 100%);
+  min-height: 100vh;
+  color: #1a1a2e;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* ============ Scrollbar ============ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 136, 229, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 136, 229, 0.5);
+}
+
+/* ============ Glass Card ============ */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card:hover {
+  box-shadow: 0 12px 40px rgba(31, 38, 135, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ============ Sidebar ============ */
+.sidebar-glass {
+  background: linear-gradient(180deg, rgba(30, 136, 229, 0.95) 0%, rgba(13, 27, 42, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 cursor-pointer transition-all duration-300;
+}
+.nav-item:hover {
+  @apply bg-white/10 text-white;
+}
+.nav-item.active {
+  @apply bg-white/20 text-white shadow-lg;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* ============ Animated Progress Bar ============ */
+.progress-bar-container {
+  @apply w-full h-3 bg-gray-200 rounded-full overflow-hidden;
+}
+.progress-bar-fill {
+  @apply h-full rounded-full transition-all duration-1000 ease-out;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+/* ============ Timeline ============ */
+.timeline-line {
+  @apply absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-300 via-blue-400 to-blue-500;
+}
+.timeline-dot {
+  @apply absolute left-4 w-5 h-5 rounded-full border-4 border-white z-10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ============ Risk Gauge ============ */
+.gauge-svg {
+  transform: rotate(-90deg);
+}
+.gauge-background {
+  fill: none;
+  stroke: #e5e7eb;
+  stroke-width: 12;
+}
+.gauge-fill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.5s ease-out, stroke 0.5s ease;
+}
+
+/* ============ Stepper ============ */
+.step-connector {
+  @apply h-1 flex-1 rounded-full transition-all duration-500;
+}
+.step-connector.completed {
+  background: linear-gradient(90deg, var(--color-success), var(--color-accent));
+}
+.step-connector.pending {
+  @apply bg-gray-200;
+}
+
+/* ============ Pulse Animation ============ */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  @apply absolute inset-0 rounded-full;
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  background: inherit;
+}
+
+/* ============ Floating Label ============ */
+.stat-card {
+  @apply relative overflow-hidden;
+}
+.stat-card::before {
+  content: '';
+  @apply absolute -top-10 -right-10 w-24 h-24 rounded-full opacity-10;
+  background: var(--color-primary);
+}
+
+/* ============ Button Styles ============ */
+.btn-primary {
+  @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+  background: linear-gradient(135deg, #1E88E5, #1565C0);
+  box-shadow: 0 4px 15px rgba(30, 136, 229, 0.3);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(30, 136, 229, 0.4);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300 border-2 border-blue-200 text-blue-600;
+  background: rgba(30, 136, 229, 0.05);
+}
+.btn-secondary:hover {
+  @apply border-blue-400 bg-blue-50;
+}
+
+/* ============ Modal Overlay ============ */
+.modal-overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+/* ============ Chip / Badge ============ */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+}
+.badge-low { @apply bg-green-100 text-green-700; }
+.badge-medium { @apply bg-yellow-100 text-yellow-700; }
+.badge-high { @apply bg-red-100 text-red-700; }
