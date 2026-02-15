@@ -358,22 +358,22 @@ export default function ClaimRequest() {
                                                     repeat: isCurrent ? Infinity : 0,
                                                     duration: 2,
                                                 }}
-                                                className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500 ${isCompleted
+                                                className={`w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-500 ${isCompleted
                                                     ? isLast && isCompleted
                                                         ? 'bg-gradient-to-br from-green-400 to-emerald-500 text-white shadow-lg shadow-green-200'
                                                         : 'bg-gradient-to-br from-blue-400 to-indigo-500 text-white shadow-lg shadow-blue-200'
                                                     : 'bg-gray-100 text-gray-400'
                                                     }`}
                                             >
-                                                <Icon className="w-6 h-6" />
+                                                <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                                             </motion.div>
                                             <span
-                                                className={`text-xs font-medium text-center ${isCompleted ? 'text-gray-800' : 'text-gray-400'
+                                                className={`text-xs font-medium text-center hidden sm:block ${isCompleted ? 'text-gray-800' : 'text-gray-400'
                                                     }`}
                                             >
                                                 {step.label}
                                             </span>
-                                            <span className="text-[10px] text-gray-400 text-center max-w-[80px]">
+                                            <span className="text-[10px] text-gray-400 text-center max-w-[80px] hidden md:block">
                                                 {step.desc}
                                             </span>
                                         </div>
@@ -411,7 +411,7 @@ export default function ClaimRequest() {
                             {state.claims.map((claim) => (
                                 <div
                                     key={claim.id}
-                                    className="flex items-center justify-between p-4 bg-white/50 rounded-xl border border-gray-50"
+                                    className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-white/50 rounded-xl border border-gray-50 gap-3"
                                 >
                                     <div className="flex items-center gap-3">
                                         <div
@@ -429,7 +429,7 @@ export default function ClaimRequest() {
                                             <p className="text-xs text-gray-400">{claim.submittedDate}</p>
                                         </div>
                                     </div>
-                                    <div className="flex items-center gap-4">
+                                    <div className="flex items-center gap-3 flex-wrap">
                                         <span className="text-sm font-bold text-gray-700">
                                             ₹{claim.cost.toLocaleString()}
                                         </span>

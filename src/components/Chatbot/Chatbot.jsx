@@ -209,7 +209,7 @@ export default function Chatbot() {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
                         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                        className="fixed bottom-6 right-6 z-50 w-[420px] h-[640px] flex flex-col rounded-3xl overflow-hidden"
+                        className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 w-full h-full sm:w-[420px] sm:h-[640px] flex flex-col sm:rounded-3xl overflow-hidden"
                         style={{
                             background: 'rgba(255, 255, 255, 0.85)',
                             backdropFilter: 'blur(24px)',
@@ -268,8 +268,8 @@ export default function Chatbot() {
                                         {/* Bubble */}
                                         <div
                                             className={`rounded-2xl px-4 py-3 ${msg.role === 'user'
-                                                    ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-tr-md'
-                                                    : 'bg-white/80 border border-gray-100 text-gray-700 rounded-tl-md shadow-sm'
+                                                ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-tr-md'
+                                                : 'bg-white/80 border border-gray-100 text-gray-700 rounded-tl-md shadow-sm'
                                                 }`}
                                         >
                                             {msg.role === 'user' ? (
@@ -350,8 +350,8 @@ export default function Chatbot() {
                                     onClick={() => handleSend()}
                                     disabled={!input.trim() || isTyping}
                                     className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${input.trim() && !isTyping
-                                            ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-md hover:shadow-lg'
-                                            : 'bg-gray-100 text-gray-400'
+                                        ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-md hover:shadow-lg'
+                                        : 'bg-gray-100 text-gray-400'
                                         }`}
                                 >
                                     <Send className="w-4 h-4" />

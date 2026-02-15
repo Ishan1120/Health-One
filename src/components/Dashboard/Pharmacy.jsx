@@ -140,15 +140,15 @@ export default function Pharmacy() {
                                             <motion.div
                                                 animate={isCurrent ? { scale: [1, 1.1, 1] } : {}}
                                                 transition={{ repeat: isCurrent ? Infinity : 0, duration: 2 }}
-                                                className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all ${isCompleted
-                                                        ? 'bg-gradient-to-br from-green-400 to-emerald-500 text-white shadow-lg shadow-green-200'
-                                                        : 'bg-gray-100 text-gray-400'
+                                                className={`w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all ${isCompleted
+                                                    ? 'bg-gradient-to-br from-green-400 to-emerald-500 text-white shadow-lg shadow-green-200'
+                                                    : 'bg-gray-100 text-gray-400'
                                                     }`}
                                             >
-                                                <Icon className="w-6 h-6" />
+                                                <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                                             </motion.div>
                                             <span
-                                                className={`text-xs font-medium text-center ${isCompleted ? 'text-green-600' : 'text-gray-400'
+                                                className={`text-xs font-medium text-center hidden sm:block ${isCompleted ? 'text-green-600' : 'text-gray-400'
                                                     }`}
                                             >
                                                 {statusLabels[status]}
@@ -157,8 +157,8 @@ export default function Pharmacy() {
                                         {index < statusFlow.length - 1 && (
                                             <div
                                                 className={`flex-1 h-1 mx-2 rounded-full transition-all duration-500 ${index < currentIdx
-                                                        ? 'bg-gradient-to-r from-green-400 to-emerald-400'
-                                                        : 'bg-gray-100'
+                                                    ? 'bg-gradient-to-r from-green-400 to-emerald-400'
+                                                    : 'bg-gray-100'
                                                     }`}
                                             />
                                         )}

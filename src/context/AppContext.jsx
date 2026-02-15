@@ -20,6 +20,7 @@ const initialState = {
     medicalRecords: [...initialMedicalRecords],
     claims: [...initialClaims],
     activeSection: 'dashboard',
+    sidebarOpen: false,
     currentPrescription: null,
     pharmacyOrder: null,
     currentClaim: null,
@@ -30,7 +31,13 @@ const initialState = {
 function appReducer(state, action) {
     switch (action.type) {
         case 'SET_SECTION':
-            return { ...state, activeSection: action.payload };
+            return { ...state, activeSection: action.payload, sidebarOpen: false };
+
+        case 'TOGGLE_SIDEBAR':
+            return { ...state, sidebarOpen: !state.sidebarOpen };
+
+        case 'SET_SIDEBAR':
+            return { ...state, sidebarOpen: action.payload };
 
         case 'ADD_CONSULTATION': {
             const newRecord = {

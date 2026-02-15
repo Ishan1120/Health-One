@@ -71,7 +71,7 @@ export default function ProfileDrawer({ isOpen, onClose }) {
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                        className="fixed top-0 right-0 z-[70] w-[400px] h-full overflow-y-auto"
+                        className="fixed top-0 right-0 z-[70] w-full sm:w-[400px] h-full overflow-y-auto"
                         style={{
                             background: 'rgba(255, 255, 255, 0.92)',
                             backdropFilter: 'blur(24px)',

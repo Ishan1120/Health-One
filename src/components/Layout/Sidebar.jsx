@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     LayoutDashboard,
     ClipboardList,
@@ -7,8 +8,8 @@ import {
     ShieldCheck,
     BarChart3,
     CreditCard,
-    Bell,
     Heart,
+    X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
@@ -22,11 +23,16 @@ const navItems = [
     { id: 'subscription', label: 'Subscription', icon: CreditCard },
 ];
 
-export default function Sidebar() {
+function SidebarContent({ onNavClick }) {
     const { state, dispatch } = useApp();
 
+    const handleNav = (id) => {
+        dispatch({ type: 'SET_SECTION', payload: id });
+        if (onNavClick) onNavClick();
+    };
+
     return (
-        <aside className="sidebar-glass fixed left-0 top-0 bottom-0 w-72 z-40 flex flex-col py-6 px-4">
+        <>
             {/* Logo */}
             <div className="flex items-center gap-3 px-4 mb-10">
                 <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
@@ -46,7 +52,7 @@ export default function Sidebar() {
                     return (
                         <button
                             key={item.id}
-                            onClick={() => dispatch({ type: 'SET_SECTION', payload: item.id })}
+                            onClick={() => handleNav(item.id)}
                             className={`nav-item ${isActive ? 'active' : ''}`}
                         >
                             <Icon className="w-5 h-5" />
@@ -68,6 +74,57 @@ export default function Sidebar() {
                     </div>
                 </div>
             </div>
-        </aside>
+        </>
+    );
+}
+
+export default function Sidebar() {
+    const { state, dispatch } = useApp();
+
+    return (
+        <>
+            {/* Desktop Sidebar – always visible on lg+ */}
+            <aside className="sidebar-glass fixed left-0 top-0 bottom-0 w-72 z-40 hidden lg:flex flex-col py-6 px-4">
+                <SidebarContent />
+            </aside>
+
+            {/* Mobile/Tablet Sidebar – overlay */}
+            <AnimatePresence>
+                {state.sidebarOpen && (
+                    <>
+                        {/* Backdrop */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            onClick={() => dispatch({ type: 'SET_SIDEBAR', payload: false })}
+                            className="fixed inset-0 z-[45] bg-black/40 backdrop-blur-sm lg:hidden"
+                        />
+
+                        {/* Sidebar Panel */}
+                        <motion.aside
+                            initial={{ x: '-100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: '-100%' }}
+                            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+                            className="sidebar-glass fixed left-0 top-0 bottom-0 w-72 z-[50] flex flex-col py-6 px-4 lg:hidden"
+                        >
+                            {/* Close button */}
+                            <button
+                                onClick={() => dispatch({ type: 'SET_SIDEBAR', payload: false })}
+                                className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                            >
+                                <X className="w-4 h-4 text-white" />
+                            </button>
+
+                            <SidebarContent
+                                onNavClick={() => dispatch({ type: 'SET_SIDEBAR', payload: false })}
+                            />
+                        </motion.aside>
+                    </>
+                )}
+            </AnimatePresence>
+        </>
     );
 }

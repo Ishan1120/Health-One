@@ -60,7 +60,7 @@ function DashboardContent() {
             <Sidebar />
 
             {/* Main Content */}
-            <main className="flex-1 ml-72 p-6 lg:p-8">
+            <main className="flex-1 ml-0 lg:ml-72 p-4 md:p-6 lg:p-8">
                 <Header />
                 <div className="max-w-7xl">
                     {renderSection()}
